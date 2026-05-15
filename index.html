@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusSync AI - Arquitectura Multi-Tema Perfecta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { 
+                extend: { 
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { 
+                        base: '#0A0A0B', surface: '#121214', 
+                        lime: '#D9FF00', cyan: '#22D3EE', border: '#27272A' 
+                    }
+                } 
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        
+        /* Glassmorphism Dinámico y Limpio */
+        .glass-panel { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid #E2E8F0; 
+            transition: all 0.3s ease;
+        }
+        .dark .glass-panel { 
+            background: rgba(18, 18, 20, 0.6); 
+            border: 1px solid #27272A; 
+        }
+
+        #toast { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .fade-in { animation: fadeIn 0.4s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Scrollbar Dinámico */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 10px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: theme('colors.cyan'); opacity: 0.5; }
+    </style>
+</head>
+<body class="h-screen flex flex-col selection:bg-lime selection:text-slate-900 overflow-hidden bg-slate-50 text-slate-900 dark:bg-base dark:text-[#E4E4E7]">
+
+    <div class="w-full bg-white border-b border-slate-200 dark:bg-zinc-900 dark:border-lime/30 p-3 flex items-center justify-center gap-4 z-50 relative shrink-0 shadow-sm dark:shadow-lg transition-colors">
+        <span class="text-xs font-mono text-emerald-600 dark:text-lime font-bold uppercase tracking-widest">Simulador de Sesión:</span>
+        <button onclick="setRole('empresa')" id="btn-empresa" class="px-4 py-1.5 rounded-md text-xs font-bold transition border border-slate-300 bg-slate-100 text-slate-700 hover:border-emerald-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white dark:hover:border-lime">🏢 Empresa (Admin)</button>
+        <button onclick="setRole('lider')" id="btn-lider" class="px-4 py-1.5 rounded-md text-xs font-bold transition border border-slate-300 bg-slate-100 text-slate-700 hover:border-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white dark:hover:border-cyan">👑 Líder de Equipo</button>
+        <button onclick="setRole('miembro')" id="btn-miembro" class="px-4 py-1.5 rounded-md text-xs font-bold transition border border-slate-300 bg-slate-100 text-slate-700 hover:border-slate-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-white dark:hover:border-white">💻 Miembro (Dev)</button>
+    </div>
+
+    <div class="flex flex-1 overflow-hidden w-full relative">
+
+        <aside class="w-64 border-r border-slate-200 bg-white dark:border-border dark:bg-base flex flex-col h-full z-20 shadow-md dark:shadow-[10px_0_30px_rgba(0,0,0,0.5)] transition-colors">
+            <div class="h-20 shrink-0 flex items-center px-6 border-b border-slate-200 dark:border-border transition-colors">
+                <svg class="w-7 h-7 text-emerald-500 dark:text-lime mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Nexus<span class="text-emerald-500 dark:text-lime">Sync</span></h1>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2 relative overflow-y-auto">
+                <div id="nav-empresa" class="fade-in hidden">
+                    <p class="px-3 text-xs font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider mb-2 mt-4">Organización</p>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 bg-slate-100 text-slate-900 dark:bg-zinc-800/50 dark:text-white rounded-lg border border-slate-200 dark:border-border transition-colors"><svg class="w-5 h-5 text-emerald-500 dark:text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg><span class="font-medium text-sm">Administración</span></a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800/30 dark:hover:text-white rounded-lg transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span class="font-medium text-sm">Directorio Global</span></a>
+                </div>
+
+                <div id="nav-dev" class="fade-in hidden">
+                    <p class="px-3 text-xs font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider mb-2 mt-4">Mi Ecosistema</p>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 bg-slate-100 text-slate-900 dark:bg-zinc-800/50 dark:text-white rounded-lg border border-slate-200 dark:border-border transition-colors"><svg class="w-5 h-5 text-blue-500 dark:text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg><span class="font-medium text-sm">Mis Espacios</span></a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800/30 dark:hover:text-white rounded-lg transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg><span class="font-medium text-sm">Notificaciones IA</span></a>
+                </div>
+            </nav>
+            
+            <div class="p-4 border-t border-slate-200 dark:border-border shrink-0 transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded bg-slate-200 border border-slate-300 text-slate-700 dark:bg-zinc-800 dark:border-zinc-600 dark:text-lime flex items-center justify-center text-xs font-bold transition-colors">ES</div>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold text-slate-900 dark:text-white">Empresa Sys</span>
+                        <span class="text-[10px] text-slate-500 dark:text-zinc-500">NexusSync Enterprise</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-full overflow-y-auto custom-scrollbar relative">
+            <div class="hidden dark:block absolute top-0 right-0 w-[500px] h-[500px] bg-lime opacity-[0.03] blur-[100px] rounded-full pointer-events-none"></div>
+
+            <header class="h-20 shrink-0 px-10 flex items-center justify-between border-b border-slate-200 bg-white/90 dark:border-border dark:bg-base/95 backdrop-blur-md sticky top-0 z-40 shadow-sm transition-colors">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <h2 id="view-title" class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Cargando Sistema...</h2>
+                        <span id="badge-contexto" class="hidden items-center gap-1.5 px-2.5 py-1 bg-slate-100 border border-slate-300 text-slate-700 dark:bg-lime/10 dark:border-lime/30 dark:text-lime rounded-md text-xs font-bold shadow-sm transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                            Contexto: Core Frontend
+                        </span>
+                    </div>
+                    <p id="view-subtitle" class="text-sm text-slate-500 dark:text-zinc-400">Estableciendo conexión con los nodos.</p>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <span id="user-badge" class="px-3 py-1.5 bg-slate-100 border border-slate-300 text-slate-700 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300 rounded-full text-xs font-bold transition-colors">Autenticando...</span>
+                    
+                    <button onclick="toggleTheme()" class="w-10 h-10 rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 flex items-center justify-center transition-colors">
+                        <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+
+                    <button id="btn-crear-equipo" class="hidden bg-slate-900 text-white dark:bg-lime dark:text-base font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 dark:hover:brightness-110 transition items-center gap-2 dark:shadow-[0_0_15px_rgba(217,255,0,0.2)]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Crear Equipo
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-10 max-w-6xl w-full mx-auto space-y-8 relative z-0">
+                
+                <section id="modulo-empresa" class="hidden fade-in space-y-8">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="p-2 bg-slate-100 text-emerald-600 dark:bg-zinc-800 dark:text-cyan rounded-lg transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
+                                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Invitar Integrantes</h3>
+                                </div>
+                                <p class="text-sm text-slate-500 dark:text-zinc-400 mb-5">Envía una invitación formal y preasigna un nodo de trabajo.</p>
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <input type="email" placeholder="dev@empresa.com" class="w-full bg-white border border-slate-300 text-slate-900 dark:bg-base dark:border-border dark:text-white rounded-lg px-4 py-2 text-sm focus:border-emerald-500 dark:focus:border-lime focus:outline-none transition">
+                                <div class="flex gap-2">
+                                    <div class="relative flex-1">
+                                        <select class="w-full bg-white border border-slate-300 text-slate-700 dark:bg-base dark:border-border dark:text-zinc-400 rounded-lg px-3 py-2 text-sm focus:border-emerald-500 dark:focus:border-lime dark:focus:text-white outline-none appearance-none cursor-pointer transition-colors">
+                                            <option value="" disabled selected>Asignar a un equipo...</option>
+                                            <option value="frontend">Core Frontend Team</option>
+                                            <option value="backend">Backend AI Services</option>
+                                            <option value="global">Ninguno (Solo Directorio Global)</option>
+                                        </select>
+                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400 dark:text-zinc-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></div>
+                                    </div>
+                                    <button class="bg-slate-900 text-white dark:bg-white dark:text-base px-4 py-2 rounded-lg font-semibold text-sm hover:opacity-90 transition">Enviar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between border-emerald-500/20 dark:border-lime/20 relative overflow-hidden">
+                            <div class="absolute -right-6 -top-6 w-24 h-24 bg-emerald-500/10 dark:bg-lime/10 blur-2xl rounded-full"></div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="p-2 bg-slate-100 text-emerald-600 dark:bg-zinc-800 dark:text-lime rounded-lg transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg></div>
+                                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Enlace de Acceso Global</h3>
+                                </div>
+                                <p class="text-sm text-slate-500 dark:text-zinc-400 mb-5">Copia y comparte este enlace. Requiere aprobación del líder.</p>
+                            </div>
+                            <div class="flex items-center bg-white border border-slate-300 dark:bg-base dark:border-border rounded-lg p-1 transition-colors">
+                                <div class="flex-1 px-3 py-1.5 overflow-hidden text-ellipsis whitespace-nowrap text-slate-500 dark:text-zinc-500 font-mono text-xs">https://nexussync.ai/join/org-77a9f2</div>
+                                <button onclick="copyInviteLink()" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-white px-4 py-2 rounded-md font-medium text-xs transition border border-slate-200 dark:border-zinc-600">Copiar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl overflow-hidden mt-8 border-slate-200 dark:border-lime/10">
+                        <div class="p-6 border-b border-slate-200 dark:border-border flex justify-between items-center bg-slate-50 dark:bg-surface/50 transition-colors">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-emerald-500 dark:text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                    Gestión de Espacios de Trabajo
+                                </h3>
+                                <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Audita y administra los equipos de tu organización.</p>
+                            </div>
+                            <span class="bg-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 text-xs font-bold px-3 py-1.5 rounded-md border border-slate-300 dark:border-zinc-700 transition-colors">2 Activos</span>
+                        </div>
+                        
+                        <div class="w-full bg-white dark:bg-base transition-colors">
+                            <div class="border-b border-slate-200 dark:border-border hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition p-5 flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 dark:bg-cyan/10 dark:border-cyan/20 dark:text-cyan flex items-center justify-center shadow-sm transition-colors">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Core Frontend Team</h4>
+                                        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Líder: <span class="text-blue-600 dark:text-cyan font-mono">@tech.lead</span> • 3 Integrantes</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="px-4 py-2 bg-slate-100 text-slate-700 border border-slate-200 dark:bg-zinc-800 dark:text-white dark:border-zinc-600 rounded-lg text-xs font-bold hover:border-slate-400 dark:hover:border-lime transition shadow-sm">Administrar</button>
+                                    <button class="px-4 py-2 bg-slate-100 text-slate-700 border border-slate-200 dark:bg-zinc-800 dark:text-white dark:border-zinc-600 rounded-lg text-xs font-bold hover:border-red-400 hover:text-red-500 dark:hover:border-red-500 dark:hover:text-red-400 transition shadow-sm">Suspender</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="modulo-lider" class="hidden fade-in space-y-8">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="glass-panel p-6 rounded-2xl">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-4">Solicitudes de Acceso <span class="bg-slate-200 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400 text-xs px-2 py-1 rounded">1</span></h3>
+                            <div class="p-4 bg-slate-50 border border-slate-200 dark:bg-base dark:border-border rounded-xl flex justify-between items-center transition-colors">
+                                <div><p class="text-sm font-bold text-slate-900 dark:text-white">dev.junior@empresa.com</p><p class="text-xs text-slate-500 dark:text-zinc-500">Solicitó hace 5 mins</p></div>
+                                <div class="flex gap-2">
+                                    <button class="px-3 py-1 bg-slate-900 text-white dark:bg-cyan dark:text-base rounded-md text-xs font-bold hover:opacity-90">Aceptar</button>
+                                    <button class="px-3 py-1 bg-white border border-slate-300 text-slate-700 dark:bg-zinc-800 dark:text-white dark:border-zinc-600 rounded-md text-xs font-bold hover:text-red-500 hover:border-red-300 dark:hover:bg-red-500/20 dark:hover:border-red-400 transition">Rechazar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-2xl border-blue-200 dark:border-cyan/20 relative overflow-hidden flex flex-col max-h-[350px]">
+                            <div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-100 dark:bg-cyan/10 blur-2xl rounded-full pointer-events-none"></div>
+                            <h3 class="font-bold text-lg mb-2 text-blue-600 dark:text-cyan">Conectar Nodos IA</h3>
+                            <p class="text-sm text-slate-500 dark:text-zinc-400 mb-4">Inyecta los tokens para el equipo seleccionado.</p>
+                            
+                            <div class="space-y-4 overflow-y-auto custom-scrollbar pr-2 mb-6 flex-1">
+                                <div class="relative"><span class="absolute left-4 top-3.5 text-lg">🐙</span><input type="password" placeholder="GitHub Token" class="w-full bg-white border border-slate-300 text-slate-900 dark:bg-base dark:border-zinc-800 dark:text-white p-4 pl-12 rounded-xl focus:border-blue-500 dark:focus:border-cyan outline-none font-mono text-sm transition"></div>
+                                <div class="relative"><span class="absolute left-4 top-3.5 text-lg">📝</span><input type="password" placeholder="Notion API Key" class="w-full bg-white border border-slate-300 text-slate-900 dark:bg-base dark:border-zinc-800 dark:text-white p-4 pl-12 rounded-xl focus:border-blue-500 dark:focus:border-cyan outline-none font-mono text-sm transition"></div>
+                                <div class="relative"><span class="absolute left-4 top-3.5 text-lg">💬</span><input type="password" placeholder="Slack Webhook URL" class="w-full bg-white border border-slate-300 text-slate-900 dark:bg-base dark:border-zinc-800 dark:text-white p-4 pl-12 rounded-xl focus:border-blue-500 dark:focus:border-cyan outline-none font-mono text-sm transition"></div>
+                            </div>
+
+                            <button class="w-full bg-slate-900 text-white dark:bg-cyan dark:text-base font-bold px-4 py-3 rounded-xl hover:opacity-90 dark:hover:brightness-110 transition dark:shadow-[0_0_15px_rgba(34,211,238,0.2)] mt-auto">Guardar Configuración</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="modulo-miembro" class="hidden fade-in space-y-6">
+                    <div class="grid md:grid-cols-3 gap-4 mb-8">
+                        <div class="relative p-5 bg-white border-2 border-emerald-500 dark:bg-base dark:border-lime rounded-xl cursor-pointer shadow-lg dark:shadow-[0_0_20px_rgba(217,255,0,0.05)] transition-colors">
+                            <div class="absolute -top-3 -right-2 bg-emerald-500 text-white dark:bg-lime dark:text-base text-[10px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-widest flex items-center gap-1">
+                                <div class="w-1.5 h-1.5 bg-white dark:bg-base rounded-full animate-pulse"></div> Seleccionado
+                            </div>
+                            <div class="w-10 h-10 bg-emerald-50 text-emerald-600 dark:bg-lime/10 dark:text-lime flex items-center justify-center rounded-lg mb-3 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg></div>
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white">Core Frontend Team</h4>
+                            <p class="text-xs text-slate-500 dark:text-zinc-500 mt-1">Sincronización IA: <span class="text-emerald-600 dark:text-lime font-medium">Activa</span></p>
+                        </div>
+
+                        <div class="p-5 bg-white border border-slate-200 dark:bg-base dark:border-border rounded-xl hover:border-slate-400 dark:hover:border-zinc-500 transition cursor-pointer">
+                            <div class="w-10 h-10 bg-slate-100 text-slate-400 dark:bg-zinc-800 dark:text-zinc-400 flex items-center justify-center rounded-lg mb-3"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg></div>
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white">Backend AI Services</h4>
+                            <p class="text-xs text-slate-500 dark:text-zinc-500 mt-1">Sincronización IA: <span class="text-slate-400 dark:text-zinc-500">Inactiva</span></p>
+                        </div>
+
+                        <div class="p-5 bg-white border-2 border-dashed border-slate-300 dark:bg-base dark:border-zinc-700 rounded-xl flex flex-col items-center justify-center text-slate-500 hover:text-slate-900 hover:border-emerald-500 dark:text-zinc-500 dark:hover:text-white dark:hover:border-lime transition cursor-pointer">
+                            <svg class="w-8 h-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
+                            <span class="text-sm font-medium">Unirme a un Equipo</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="modulo-actividad" class="hidden fade-in glass-panel p-6 rounded-2xl border-emerald-200 dark:border-lime/10">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                <svg class="w-5 h-5 text-emerald-500 dark:text-lime" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Historial de Sincronización IA
+                            </h3>
+                            <p class="text-sm text-slate-500 dark:text-zinc-400">Telemetría en tiempo real de los cambios del equipo.</p>
+                        </div>
+                        <span class="flex h-3 w-3 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-lime opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 dark:bg-lime"></span>
+                        </span>
+                    </div>
+                    
+                    <div class="border border-slate-200 dark:border-border rounded-xl overflow-hidden bg-white dark:bg-base transition-colors">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-50 border-b border-slate-200 dark:bg-surface dark:border-border text-slate-500 dark:text-zinc-400">
+                                <tr>
+                                    <th class="px-6 py-4 font-semibold">Tiempo</th>
+                                    <th class="px-6 py-4 font-semibold">Origen</th>
+                                    <th class="px-6 py-4 font-semibold w-full">Registro del Evento</th>
+                                    <th class="px-6 py-4 font-semibold text-right">Autor Identificado</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-border">
+                                <tr class="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition">
+                                    <td class="px-6 py-4 text-slate-500 dark:text-zinc-500">Hace 2 min</td>
+                                    <td class="px-6 py-4"><span class="bg-slate-100 border-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-white px-2 py-1.5 rounded text-xs border dark:border-zinc-700 flex items-center gap-2 w-max transition-colors">🐙 GitHub</span></td>
+                                    <td class="px-6 py-4 text-slate-700 dark:text-zinc-300"><span class="font-bold text-emerald-600 dark:text-lime">Commit:</span> Refactorización de la lógica del Navbar.</td>
+                                    <td class="px-6 py-4 text-right text-slate-500 dark:text-zinc-400 font-mono">@maycol.dev</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition">
+                                    <td class="px-6 py-4 text-slate-500 dark:text-zinc-500">Hace 45 min</td>
+                                    <td class="px-6 py-4"><span class="bg-slate-100 border-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-white px-2 py-1.5 rounded text-xs border dark:border-zinc-700 flex items-center gap-2 w-max transition-colors">📝 Notion</span></td>
+                                    <td class="px-6 py-4 text-slate-700 dark:text-zinc-300"><span class="font-bold text-blue-600 dark:text-cyan">Actualización:</span> Documentación de la API de Pagos V2.</td>
+                                    <td class="px-6 py-4 text-right text-slate-500 dark:text-zinc-400 font-mono">@tech.lead</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition">
+                                    <td class="px-6 py-4 text-slate-500 dark:text-zinc-500">Ayer 18:30</td>
+                                    <td class="px-6 py-4"><span class="bg-slate-100 border-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-white px-2 py-1.5 rounded text-xs border dark:border-zinc-700 flex items-center gap-2 w-max transition-colors">🐙 GitHub</span></td>
+                                    <td class="px-6 py-4 text-slate-700 dark:text-zinc-300"><span class="font-bold text-emerald-600 dark:text-lime">Merge Pull Request:</span> Integración pasarela Stripe.</td>
+                                    <td class="px-6 py-4 text-right text-slate-500 dark:text-zinc-400 font-mono">@sys.admin</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="fab-comunicaciones" class="fixed bottom-8 right-10 flex flex-row items-center gap-5 z-50 hidden fade-in glass-panel px-6 py-3 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.2)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.8)] border-emerald-500/20 dark:border-lime/20">
+        <button class="hover:scale-110 transition text-blue-500 dark:text-cyan drop-shadow-[0_0_8px_rgba(59,130,246,0.4)] dark:drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]" title="Discord"><svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.31 4.37a19.79 19.79 0 00-4.88-1.51.07.07 0 00-.08.04c-.21.37-.44.86-.61 1.25a18.27 18.27 0 00-5.49 0 12.64 12.64 0 00-.62-1.25.07.07 0 00-.08-.04A19.74 19.74 0 003.68 4.37a.07.07 0 00-.03.03c-2.3 3.44-3.15 7.98-2.73 12.46a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.07.07 0 00.08-.03 14.09 14.09 0 001.23-1.97.07.07 0 00-.04-.1 13.11 13.11 0 01-1.87-.89.07.07 0 01-.01-.13 10.2 10.2 0 00.37-.29.07.07 0 01.07-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 01.07.01 11.23 11.23 0 00.37.29.07.07 0 01-.01.13 12.27 12.27 0 01-1.87.89.07.07 0 00-.04.1c.36.7.77 1.36 1.23 1.97a.07.07 0 00.08.03 19.84 19.84 0 005.99-3.03.07.07 0 00.03-.06c.51-5.32-.84-9.74-3.76-13.72a.07.07 0 00-.03-.03z"/></svg></button>
+        <div class="w-px h-6 bg-slate-300 dark:bg-border"></div>
+        <button class="hover:scale-110 transition text-emerald-500 dark:text-lime drop-shadow-[0_0_8px_rgba(16,185,129,0.4)] dark:drop-shadow-[0_0_8px_rgba(217,255,0,0.4)]" title="WhatsApp"><svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h0a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 7c 0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89A11.82 11.82 0 0020.46 3.59z"/></svg></button>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 border border-slate-700 dark:bg-surface dark:border-border text-white px-5 py-3 rounded-lg shadow-2xl flex items-center gap-3 translate-y-[150%] opacity-0 pointer-events-none z-50">
+        <div class="w-6 h-6 rounded-full bg-emerald-500/20 dark:bg-lime/20 flex items-center justify-center text-emerald-500 dark:text-lime"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+        <div><p class="text-sm font-bold">¡Enlace copiado!</p><p class="text-xs text-slate-300 dark:text-zinc-400">Ya puedes pegarlo en Slack o Teams.</p></div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function setRole(role) {
+            const elementsToHide = ['modulo-empresa', 'modulo-lider', 'modulo-miembro', 'modulo-actividad', 'nav-empresa', 'nav-dev', 'btn-crear-equipo', 'badge-contexto'];
+            elementsToHide.forEach(id => document.getElementById(id).classList.add('hidden'));
+            
+            const btns = ['empresa', 'lider', 'miembro'];
+            btns.forEach(b => { 
+                const btn = document.getElementById('btn-' + b);
+                btn.classList.remove('border-emerald-500', 'border-blue-500', 'border-slate-500', 'dark:border-lime', 'dark:border-cyan', 'dark:border-white');
+            });
+
+            const badge = document.getElementById('user-badge');
+            const title = document.getElementById('view-title');
+            const subtitle = document.getElementById('view-subtitle');
+            const fab = document.getElementById('fab-comunicaciones');
+
+            if (role === 'empresa') {
+                document.getElementById('modulo-empresa').classList.remove('hidden');
+                document.getElementById('nav-empresa').classList.remove('hidden');
+                document.getElementById('btn-crear-equipo').classList.remove('hidden');
+                document.getElementById('btn-crear-equipo').classList.add('flex');
+                
+                document.getElementById('btn-empresa').classList.add('border-emerald-500', 'dark:border-lime');
+                
+                title.innerText = 'Administración Global';
+                subtitle.innerText = 'Gestiona los espacios de trabajo y accesos de tu organización.';
+                badge.innerText = 'Admin de Organización';
+                badge.className = 'px-3 py-1.5 bg-emerald-100 text-emerald-700 dark:bg-lime/20 dark:border-lime dark:text-lime rounded-full text-xs font-bold transition-colors';
+                fab.classList.add('hidden');
+                
+            } else if (role === 'lider' || role === 'miembro') {
+                document.getElementById('modulo-miembro').classList.remove('hidden');
+                document.getElementById('modulo-actividad').classList.remove('hidden');
+                document.getElementById('nav-dev').classList.remove('hidden');
+                
+                document.getElementById('badge-contexto').classList.remove('hidden');
+                document.getElementById('badge-contexto').classList.add('flex');
+                fab.classList.remove('hidden');
+
+                if (role === 'lider') {
+                    document.getElementById('modulo-lider').classList.remove('hidden');
+                    document.getElementById('btn-lider').classList.add('border-blue-500', 'dark:border-cyan');
+                    
+                    title.innerText = 'Panel de Control';
+                    subtitle.innerText = 'Gestión del equipo y auditoría del Agente IA.';
+                    badge.innerText = 'Team Lead';
+                    badge.className = 'px-3 py-1.5 bg-blue-100 text-blue-700 dark:bg-cyan/20 dark:border-cyan dark:text-cyan rounded-full text-xs font-bold transition-colors';
+                } else {
+                    document.getElementById('btn-miembro').classList.add('border-slate-500', 'dark:border-white');
+                    
+                    title.innerText = 'Mi Ecosistema';
+                    subtitle.innerText = 'Accede a tus equipos y monitorea la sincronización.';
+                    badge.innerText = 'Developer';
+                    badge.className = 'px-3 py-1.5 bg-slate-200 text-slate-800 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white rounded-full text-xs font-bold transition-colors';
+                }
+            }
+        }
+
+        function copyInviteLink() {
+            const linkToCopy = "https://nexussync.ai/join/org-77a9f2";
+            navigator.clipboard.writeText(linkToCopy).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-[150%]', 'opacity-0');
+                toast.style.transform = "translateY(-10px)";
+                setTimeout(() => toast.style.transform = "translateY(0)", 150);
+                setTimeout(() => { toast.classList.add('translate-y-[150%]', 'opacity-0'); }, 3000);
+            }).catch(err => { console.error('Error al copiar: ', err); });
+        }
+
+        window.onload = () => setRole('lider'); 
+    </script>
+</body>
+</html>
